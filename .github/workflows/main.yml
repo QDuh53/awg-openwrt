@@ -15,7 +15,7 @@ jobs:
             vermagic: "cc5644d4f08749407cb44d307b9ee372"
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           repository: openwrt/openwrt
           ref: v${{ matrix.build_env.tag }}
@@ -23,7 +23,7 @@ jobs:
 
       - name: Cache Tools and Kernel
         id: cache-tools-kernel
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         env:
           cache-name: "cache-tools-kernel-${{ matrix.build_env.tag }}-${{ matrix.build_env.pkgarch}}-${{ matrix.build_env.target}}-${{ matrix.build_env.subtarget}}"
         with:
